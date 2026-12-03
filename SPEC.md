@@ -21,6 +21,7 @@ The repository also exposes a browser demo. The Next.js page presents the CLI-st
 - Preserve every warm-up and measured request as a raw JSON measurement without storing credentials or response bodies.
 - Write a readable Markdown report beside the raw JSON output, including plain-language percentile statements and explicit limitations.
 - Use the published Agent Studio completions endpoint with a Search-capable key; the runner must not require an Admin API key.
+- Keep live web-benchmark execution disabled by default. Both the browser configuration and server route require `BENCHMARK_WEB_MODE=live`; direct live-mode requests are rejected when the explicit opt-in is absent, even if credentials are configured.
 
 ## Non-goals
 

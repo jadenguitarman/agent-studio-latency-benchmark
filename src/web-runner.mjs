@@ -7,9 +7,13 @@ import { createDemoFetch, demoConfig } from "./demo.mjs";
 
 export const projectRoot = process.cwd();
 
-async function liveConfigurationAvailable() {
+export function liveModeOptedIn(env = process.env) {
+  return env.BENCHMARK_WEB_MODE?.trim().toLowerCase() === "live";
+}
+
+async function liveConfigurationAvailable(env = process.env) {
   try {
-    await loadConfig({ cwd: projectRoot });
+    await loadConfig({ cwd: projectRoot, env });
     return true;
   } catch {
     return false;
@@ -17,9 +21,8 @@ async function liveConfigurationAvailable() {
 }
 
 export async function webConfig() {
-  const liveAvailable = await liveConfigurationAvailable();
-  const requestedMode = process.env.BENCHMARK_WEB_MODE?.trim().toLowerCase();
-  const defaultMode = requestedMode === "live" && liveAvailable ? "live" : "demo";
+  const liveAvailable = liveModeOptedIn() && await liveConfigurationAvailable();
+  const defaultMode = liveAvailable ? "live" : "demo";
   return {
     defaultMode,
     liveAvailable,
@@ -86,6 +89,11 @@ async function runInProcess(mode) {
 
 export async function runWebBenchmark({ mode = "demo", onLine, inProcess = false } = {}) {
   if (!new Set(["demo", "live"]).has(mode)) throw new Error("Mode must be demo or live.");
+  if (mode === "live" && !liveModeOptedIn()) {
+    const error = new Error("Live mode is disabled. Set BENCHMARK_WEB_MODE=live to enable it.");
+    error.statusCode = 403;
+    throw error;
+  }
   if (mode === "live" && !(await liveConfigurationAvailable())) {
     const error = new Error("Live mode is not configured. Use demo mode or fill in .env first.");
     error.statusCode = 400;
