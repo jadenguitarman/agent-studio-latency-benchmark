@@ -2,23 +2,23 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { signalDock } from '../lib/signaldock.client';
+import { conduit } from '../lib/conduit.client';
 
 const campaign = 'agent-studio-latency-benchmark';
 let lastPageKey = null;
 let inFlightPageKey = null;
 
-export function SignalDockPageView() {
+export function ConduitPageView() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!signalDock) return;
+    if (!conduit) return;
 
     const pageKey = pathname;
     if (pageKey === lastPageKey || pageKey === inFlightPageKey) return;
 
     inFlightPageKey = pageKey;
-    void signalDock
+    void conduit
       .pageView({ path: pathname, utm: { campaign } })
       .then(() => {
         lastPageKey = pageKey;

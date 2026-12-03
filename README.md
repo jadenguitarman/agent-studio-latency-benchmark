@@ -43,3 +43,7 @@ The app uses the Next.js App Router. Keep credentials in server-only environment
 Run `npm test` for the mocked client, demo transport, and summary tests. The test suite does not contact Algolia. `npm run benchmark -- --dry-run` validates required configuration and the query file without making network requests. `npm run benchmark -- --demo --progress` runs the same CLI path used by the browser without credentials.
 
 See [SPEC.md](SPEC.md) for the implementation contract.
+
+## Analytics and privacy
+
+The demo records anonymous page views in Conduit using `NEXT_PUBLIC_CONDUIT_APP_KEY`. The key must be registered for the exact production origin; the tracker respects browser Do Not Track. No SignalDock package or host is used.
