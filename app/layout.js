@@ -1,4 +1,4 @@
-import { ConduitPageView } from '../components/SignalDockPageView';
+import { ConduitPageView } from '../components/ConduitPageView';
 
 export const metadata = {
   title: 'Where does Agent Studio latency come from?',
