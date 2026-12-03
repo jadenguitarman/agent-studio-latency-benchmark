@@ -24,7 +24,7 @@ Controlled pre-production benchmark for identifying the main contributors to lat
 
 Run `npm run dev` and open `http://localhost:3000`. The Next.js page is a readable terminal-style presentation of the same CLI benchmark. Its server-side Route Handler runs the benchmark implementation in-process, and the same app can run on Vercel. It runs three comparisons—raw Search, Agent Studio with a fixed index, and Agent Studio with a request-selected index—and explains p50, p95, route time, time to first token, and total response time in plain English.
 
-The browser defaults to deterministic synthetic demo mode, so a blog reader can run it without credentials. If the server has a complete `.env`, it shows an optional live toggle. Live mode is still a small controlled run, not production telemetry. Set `BENCHMARK_WEB_MODE=demo` for a public deployment unless live runs are deliberately enabled.
+The browser defaults to deterministic synthetic demo mode, so a blog reader can run it without credentials. Live mode is disabled unless `BENCHMARK_WEB_MODE=live` is explicitly set and the server has a complete `.env`; only then does the browser show the live toggle. The API also rejects live-mode requests unless that flag is set, even if credentials are present. Live mode is still a small controlled run, not production telemetry. Keep `BENCHMARK_WEB_MODE=demo` for a public deployment unless live runs are deliberately enabled.
 
 `npm run provision -- --dry-run` prints the planned copy and agent write without contacting Algolia. Use `--skip-copy` or `--skip-agent` to leave one side unchanged. The provisioning script uses the direct Agent Studio API and Algolia Search indexing endpoints; it does not use DocSearch.
 
